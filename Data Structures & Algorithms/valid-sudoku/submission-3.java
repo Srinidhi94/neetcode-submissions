@@ -1,0 +1,28 @@
+class Solution {
+    public boolean isValidSudoku(char[][] board) {
+        HashMap<Integer, Set<Character>> rowSet = new HashMap<>();
+        HashMap<Integer, Set<Character>> colSet = new HashMap<>();
+        HashMap<String, Set<Character>> gridSet = new HashMap<>();
+
+        for (int r = 0; r < 9; r++) {
+            for (int c = 0; c < 9; c++) {
+                if (board[r][c] == '.')
+                    continue;
+
+                String key = r / 3 + "," + c / 3;
+
+                if (rowSet.computeIfAbsent(r, v -> new HashSet<>()).contains(board[r][c])
+                    || colSet.computeIfAbsent(c, v -> new HashSet<>()).contains(board[r][c])
+                    || gridSet.computeIfAbsent(key, v -> new HashSet<>()).contains(board[r][c])) {
+                    return false;
+                }
+
+                rowSet.get(r).add(board[r][c]);
+                colSet.get(c).add(board[r][c]);
+                gridSet.get(key).add(board[r][c]);
+            }
+        }
+
+        return true;
+    }
+}
